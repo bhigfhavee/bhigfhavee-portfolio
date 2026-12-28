@@ -6,7 +6,6 @@ import {
   Instagram,
   Mail,
   Menu,
-  MessageCircle,
   X,
 } from 'lucide-react';
 import './styles.css';
@@ -552,25 +551,6 @@ function App() {
             </p>
 
             <div className="contact-grid">
-              <a
-                className="contact-card"
-                href="https://wa.me/2348050620968"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <MessageCircle size={22} aria-hidden="true" />
-
-                <span className="contact-card-copy">
-                  <small>CHAT ON WHATSAPP</small>
-                  <strong>+234 805 062 0968</strong>
-                </span>
-
-                <ArrowUpRight
-                  className="contact-arrow"
-                  size={18}
-                  aria-hidden="true"
-                />
-              </a>
 
               <a
                 className="contact-card"

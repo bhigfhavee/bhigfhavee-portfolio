@@ -25,7 +25,6 @@ The website uses a restrained visual identity with dark backgrounds, warm neutra
 - Services section.
 - Designer introduction.
 - Mobile navigation menu with Escape-to-close support.
-- WhatsApp contact link.
 - Email contact link.
 - Instagram profile link.
 - Basic page metadata for search engines and social sharing.
@@ -164,7 +163,6 @@ The live URL listed above should be treated as the intended portfolio address. V
 
 The portfolio provides the following contact methods:
 
-- **WhatsApp:** +234 805 062 0968
 - **Email:** bhigfhavee@gmail.com
 - **Instagram:** @bhigfhave
 
@@ -188,7 +186,6 @@ Review this checklist before considering a change complete:
 - [ ] Tab and Shift+Tab keep keyboard focus within an open preview.
 - [ ] Closing a preview restores focus to the control that opened it.
 - [ ] Keyboard focus indicators are visible.
-- [ ] WhatsApp opens the correct contact.
 - [ ] The email link opens the correct email address.
 - [ ] The Instagram link opens the correct profile.
 - [ ] The advertised services are accurate.
