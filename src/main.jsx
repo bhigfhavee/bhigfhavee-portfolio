@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import './styles.css';
 
+import brandAvatar from '../avatar.png';
 import birthdayFlyer from '../birthday-flyer.jpg';
 import foodFlyer from '../food-flyer.jpg';
 import fashionFlyer from '../fashion-flyer.jpg';
@@ -223,9 +224,7 @@ function App() {
             aria-label="Bhigfhavee Designs home"
             onClick={closeMenu}
           >
-            <span className="brand-mark" aria-hidden="true">
-              B<span>.</span>
-            </span>
+            <img className="brand-mark brand-avatar" src={brandAvatar} width="39" height="39" alt="" />
 
             <span className="brand-name">
               BHIGFHAVEE
@@ -597,9 +596,7 @@ function App() {
       <footer className="site-footer">
         <div className="shell footer-inner">
           <a className="brand brand-footer" href="#home">
-            <span className="brand-mark" aria-hidden="true">
-              B<span>.</span>
-            </span>
+            <img className="brand-mark brand-avatar" src={brandAvatar} width="39" height="39" alt="" />
 
             <span className="brand-name">
               BHIGFHAVEE

@@ -1264,3 +1264,8 @@ img {
     animation-iteration-count: 1 !important;
   }
 }
+
+.brand-mark.brand-avatar {
+  object-fit: cover;
+  flex: 0 0 auto;
+}
