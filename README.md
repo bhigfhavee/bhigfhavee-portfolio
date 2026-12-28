@@ -8,7 +8,7 @@ A responsive graphic design portfolio built with React and Vite, showcasing prom
 
 ## Developer portfolio context
 
-This repository demonstrates frontend engineering in React and Vite: responsive layouts, component rendering, accessible artwork previews, keyboard interactions and production build setup. The graphic artwork is a separate creative portfolio. For broader engineering work see the [NOVARA collaborative development repository](https://github.com/bhigfhavee/novara-platform) and the [Mona Matthews storefront concept](https://github.com/bhigfhavee/Mona-matthews-demo). A deployed portfolio is not evidence of paid client engagements.
+This repository demonstrates frontend engineering in React and Vite: responsive layouts, component rendering, accessible artwork previews, keyboard interactions and production build setup. The graphic artwork is a separate creative portfolio. For broader engineering work see the [NOVARA, a software product created and owned by Bhigfhavee](https://github.com/bhigfhavee/novara-platform) and the [Mona Matthews storefront concept](https://github.com/bhigfhavee/Mona-matthews-demo). A deployed portfolio is not evidence of paid client engagements.
 
 ## Overview
 
