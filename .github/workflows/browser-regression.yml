@@ -1,0 +1,50 @@
+name: Browser regression
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, qa/browser-regression]
+permissions:
+  contents: read
+concurrency:
+  group: browser-regression-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - name: Install pinned Chromium test runner
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Test isolated loopback application
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/browser/node_modules/playwright
+          SCREENSHOT_DIR: ${{ runner.temp }}/regression-screenshots
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > "$RUNNER_TEMP/browser-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ >/dev/null
+          node scripts/browser-regression.mjs
+      - name: Preserve public or synthetic viewport screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-regression-screenshots
+          path: ${{ runner.temp }}/regression-screenshots
+          if-no-files-found: warn
+          retention-days: 7
